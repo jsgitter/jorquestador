@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jO Orchestrator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-decor"></div>
+    
+    <div class="container">
+        <header>
+            <h1>jO<span>rquestador</span></h1>
+            <p>Pure Java AI & MCP Operations Engine</p>
+        </header>
+
+        <div class="glass-panel form-panel">
+            <h2>Configure Workflow</h2>
+            <form id="workflowForm">
+                <div class="form-group">
+                    <label for="nodeType">Node Type</label>
+                    <select id="nodeType">
+                        <option value="PrintNode">Print Node (Logger)</option>
+                        <option value="McpNode">MCP Tool Node</option>
+                    </select>
+                </div>
+
+                <!-- Print Node Config -->
+                <div class="config-section" id="printConfig">
+                    <div class="form-group">
+                        <label for="printMessage">Message to Print</label>
+                        <input type="text" id="printMessage" placeholder="Hello World">
+                    </div>
+                </div>
+
+                <!-- MCP Node Config -->
+                <div class="config-section hidden" id="mcpConfig">
+                    <div class="form-group">
+                        <label for="mcpServerCmd">MCP Server Command</label>
+                        <input type="text" id="mcpServerCmd" placeholder="npx @modelcontextprotocol/server-sqlite --db /tmp/test.db">
+                    </div>
+                    <div class="form-group">
+                        <label for="mcpToolName">Tool Name</label>
+                        <input type="text" id="mcpToolName" placeholder="query">
+                    </div>
+                    <div class="form-group">
+                        <label for="mcpArgs">Tool Arguments (JSON)</label>
+                        <textarea id="mcpArgs" rows="3" placeholder='{"sql": "SELECT 1"}'></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="run-btn">Run Workflow</button>
+            </form>
+        </div>
+
+        <div class="glass-panel output-panel hidden" id="outputPanel">
+            <h2>Execution Result</h2>
+            <pre id="outputResult">Waiting...</pre>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

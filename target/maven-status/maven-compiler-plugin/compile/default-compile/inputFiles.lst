@@ -1,0 +1,9 @@
+/home/loscar/NetBeansProjects/jorquestador/jorquestador/src/main/java/com/jorquestador/App.java
+/home/loscar/NetBeansProjects/jorquestador/jorquestador/src/main/java/com/jorquestador/engine/Connection.java
+/home/loscar/NetBeansProjects/jorquestador/jorquestador/src/main/java/com/jorquestador/engine/ExecutionContext.java
+/home/loscar/NetBeansProjects/jorquestador/jorquestador/src/main/java/com/jorquestador/engine/ExecutionResult.java
+/home/loscar/NetBeansProjects/jorquestador/jorquestador/src/main/java/com/jorquestador/engine/Node.java
+/home/loscar/NetBeansProjects/jorquestador/jorquestador/src/main/java/com/jorquestador/engine/Workflow.java
+/home/loscar/NetBeansProjects/jorquestador/jorquestador/src/main/java/com/jorquestador/mcp/McpClient.java
+/home/loscar/NetBeansProjects/jorquestador/jorquestador/src/main/java/com/jorquestador/nodes/McpNode.java
+/home/loscar/NetBeansProjects/jorquestador/jorquestador/src/main/java/com/jorquestador/nodes/PrintNode.java
