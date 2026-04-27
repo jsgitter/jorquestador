@@ -1,0 +1,3 @@
+2026.04.26 21:06:06 INFO  Started: Metals version 1.6.7 in folders '/home/loscar/NetBeansProjects/jorquestador/jorquestador' for client Antigravity 1.107.0.
+2026.04.26 21:06:06 INFO  Memory monitor started
+2026.04.26 21:06:10 WARN  Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.

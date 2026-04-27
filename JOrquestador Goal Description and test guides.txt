@@ -1,0 +1,30 @@
+Goal Description
+Build a pure Java AI Orchestrator (similar to n8n) that can run on-premise or in the cloud. It will use forms for configuration and integrate with databases, files, OneDrive, Google Drive, and LLMs via MCP capabilities. The project will be pushed to a GitHub repository and saved locally.
+
+User Review Required
+IMPORTANT
+
+Architecture Decisions for User Approval:
+
+Project Management: The current folder contains a raw VS Code Java layout (src/ and lib/). For a complex orchestrator, using Maven or Gradle is highly recommended to manage dependencies (like HTTP servers, database drivers, LLM clients, etc.). Can we initialize this as a Maven project?
+User Interface: "Using forms to configure" - Since this needs to run on-premise OR on cloud, a Web-based UI (HTML/JS forms served by a Java backend) is the standard approach. Alternatively, if it is only a desktop app, we could use Java Swing or JavaFX. I recommend a Lightweight Web UI handled implicitly by Java (e.g., using Javalin or Spring Boot) so you can access the configuration forms from a browser anywhere. Is a web UI acceptable?
+MCP (Model Context Protocol): To integrate with LLMs, DBs, and Drives, the orchestrator needs to act as an MCP Client communicating with external MCP servers, or natively implement these integrations exposed as nodes. We will create a node-based execution engine in Java where each node can be an MCP client operation.
+GitHub Setup: To put it on your GitHub, I will need to use the github-mcp-server to create a repository and push the code. I'll need your GitHub username/organization if it's not the authenticated user.
+Proposed Changes
+Core Architecture
+Web Server / Base Framework: Use standard Java APIs (e.g., com.sun.net.httpserver.HttpServer) or a lightweight framework like Javalin to keep it pure and simple.
+Workflow Engine: A core Java package (com.jorquestador.engine) handling nodes, edges (connections), execution contexts, and data passing between nodes.
+Nodes/Integrations (com.jorquestador.nodes):
+LLM Node: Integration with OpenAI/Anthropic or local models.
+MCP Node: A generic node capable of connecting to any standard MCP Server (to talk to external databases, Google Drive, etc.).
+File Node: Local file operations.
+UI: A simple set of HTML/JS forms served by the Java backend that visualize the workflow and allow configuring each node via HTTP REST API.
+Verification Plan
+Automated Tests
+Unit tests for the workflow executor to ensure data flows correctly between nodes.
+Manual Verification
+Run the Java application locally.
+Access the web interface at http://localhost:8080.
+Create a workflow with a trigger, an LLM processing step, and a file output.
+Start the workflow and verify the output.
+Push changes to GitHub and verify the repository structure.
